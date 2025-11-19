@@ -3,7 +3,12 @@ import { useNavigate } from "react-router-dom";
 import VideoBlock from "@/components/VideoBlock";
 import VideoModal from "@/components/VideoModal";
 import LoadingScreen from "@/components/LoadingScreen";
-import testVideo from "@/assets/test-video.mp4";
+import video1 from "@/assets/video1.mp4";
+import video2 from "@/assets/video2.mp4";
+import video3 from "@/assets/video3.mp4";
+import video4 from "@/assets/video4.mp4";
+import video5 from "@/assets/video5.mp4";
+import video6 from "@/assets/video6.mp4";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -14,18 +19,18 @@ const Index = () => {
   const videos = [
     {
       title: "Transformação Estilo 1",
-      blockVideoUrl: testVideo,
-      modalVideoUrl: testVideo
+      blockVideoUrl: video1,
+      modalVideoUrl: video4
     },
     {
       title: "Transformação Estilo 2", 
-      blockVideoUrl: testVideo,
-      modalVideoUrl: testVideo
+      blockVideoUrl: video2,
+      modalVideoUrl: video5
     },
     {
       title: "Transformação Estilo 3",
-      blockVideoUrl: testVideo,
-      modalVideoUrl: testVideo
+      blockVideoUrl: video3,
+      modalVideoUrl: video6
     }
   ];
   
@@ -72,7 +77,7 @@ const Index = () => {
 
         <div className="text-center space-y-8 animate-fade-in">
           <div className="max-w-2xl mx-auto space-y-4">
-            <h2 className="text-3xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent drop-shadow-lg">
+            <h2 className="text:3xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent drop-shadow-lg">
               Pronto para criar sua própria transformação?
             </h2>
             <p className="text-lg text-white/90 drop-shadow-md">
