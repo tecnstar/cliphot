@@ -3,7 +3,12 @@ import { useNavigate } from "react-router-dom";
 import VideoBlock from "@/components/VideoBlock";
 import VideoModal from "@/components/VideoModal";
 import LoadingScreen from "@/components/LoadingScreen";
-import testVideo from "@/assets/test-video.mp4";
+import video1 from "@/assets/video1.mp4";
+import video2 from "@/assets/video2.mp4";
+import video3 from "@/assets/video3.mp4";
+import video4 from "@/assets/video4.mp4";
+import video5 from "@/assets/video5.mp4";
+import video6 from "@/assets/video6.mp4";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -14,15 +19,18 @@ const Index = () => {
   const videos = [
     {
       title: "Transformação Estilo 1",
-      videoUrl: testVideo
+      videoUrl: video1,
+      modalVideoUrl: video4
     },
     {
       title: "Transformação Estilo 2", 
-      videoUrl: testVideo
+      videoUrl: video2,
+      modalVideoUrl: video5
     },
     {
       title: "Transformação Estilo 3",
-      videoUrl: testVideo
+      videoUrl: video3,
+      modalVideoUrl: video6
     }
   ];
   
@@ -49,7 +57,15 @@ const Index = () => {
     <div className="min-h-screen gradient-bg">
       {isLoading && <LoadingScreen messages={["Gerando vídeo, aplicando efeitos..."]} duration={3000} onComplete={handleLoadingComplete} />}
 
-      {showModal && selectedVideo !== null && <VideoModal isOpen={showModal} onClose={handleCloseModal} title={videos[selectedVideo].title} videoUrl={videos[selectedVideo].videoUrl} onTestAnother={handleTestAnother} />}
+      {showModal && selectedVideo !== null && (
+        <VideoModal 
+          isOpen={showModal} 
+          onClose={handleCloseModal} 
+          title={videos[selectedVideo].title} 
+          videoUrl={videos[selectedVideo].modalVideoUrl} 
+          onTestAnother={handleTestAnother} 
+        />
+      )}
 
       <div className="container mx-auto px-4 py-12 max-w-6xl">
         <header className="text-center mb-16 space-y-4 animate-fade-in">
