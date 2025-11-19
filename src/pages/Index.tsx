@@ -3,9 +3,7 @@ import { useNavigate } from "react-router-dom";
 import VideoBlock from "@/components/VideoBlock";
 import VideoModal from "@/components/VideoModal";
 import LoadingScreen from "@/components/LoadingScreen";
-import testVideo1 from "@/assets/test-video-1.mp4";
-import testVideo2 from "@/assets/test-video-2.mp4";
-import testVideo3 from "@/assets/test-video-3.mp4";
+import testVideo from "@/assets/test-video.mp4";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -16,15 +14,15 @@ const Index = () => {
   const videos = [
     {
       title: "Transformação Estilo 1",
-      videoUrl: testVideo1
+      videoUrl: testVideo
     },
     {
       title: "Transformação Estilo 2", 
-      videoUrl: testVideo2
+      videoUrl: testVideo
     },
     {
       title: "Transformação Estilo 3",
-      videoUrl: testVideo3
+      videoUrl: testVideo
     }
   ];
   
