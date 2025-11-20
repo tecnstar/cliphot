@@ -161,7 +161,7 @@ const Transformar = () => {
                 }
               `}
             >
-              Gerar vídeo completo
+              Gerar vídeo 🚀
             </button>
           </div>
         </div>
