@@ -103,7 +103,7 @@ const Transformar = () => {
               Crie sua transformação personalizada!
             </h1>
             <p className="text-xl text-white/90 drop-shadow-md">
-              Envie sua foto e veja o resultado com diferentes estilos.
+              Envie QUALQUER foto e veja o resultado 😎
             </p>
           </div>
 
@@ -161,7 +161,7 @@ const Transformar = () => {
                 }
               `}
             >
-              Gerar vídeo 🚀
+              GERAR VÍDEO 🚀
             </button>
           </div>
         </div>
