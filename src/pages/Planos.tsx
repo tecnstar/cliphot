@@ -6,7 +6,7 @@ const Planos = () => {
 
   const plan = {
     name: "Plano Único",
-    price: "29,90",
+    price: "24,90",
     features: [
       "Redirecionamento para a ferramenta com créditos iniciais para gerar seu vídeo ou imagem"
     ]
@@ -17,10 +17,10 @@ const Planos = () => {
       <div className="container mx-auto max-w-7xl">
         <div className="text-center space-y-4 mb-12 animate-fade-in">
           <h1 className="text-4xl md:text-5xl font-bold text-white drop-shadow-lg">
-            Planos Únicos
+            Planos Único
           </h1>
           <p className="text-xl text-white/90 drop-shadow-md max-w-2xl mx-auto">
-            Escolha o plano perfeito para suas necessidades e comece a transformar suas imagens hoje mesmo
+            Para continuar a
           </p>
         </div>
 
