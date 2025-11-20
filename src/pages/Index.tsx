@@ -65,7 +65,8 @@ const Index = () => {
             <span className="text-4xl md:text-5xl mr-2"></span>
             Clip<span className="text-red-500">HOT 😈</span>
           </h1>
-          <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto drop-shadow-md">Transforme rostos em vídeos incríveis com um toque! </p>
+          <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto drop-shadow-md">Transforme a foto de qualquer gostosa em vídeos +18 com um toque! 
+          Veja</p>
         </header>
 
         <div className="grid md:grid-cols-3 gap-6 mb-16">
