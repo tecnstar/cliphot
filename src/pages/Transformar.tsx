@@ -11,7 +11,7 @@ const Transformar = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
 
-  const options = ["Gozada na cara", "Boquete", "Porno Completo", "Alface"];
+  const options = ["Gozada na cara", "Boquete", "Porno Completo", "Tirar a roupa"];
   
   const loadingMessages = [
     "Aplicando filtros...",
