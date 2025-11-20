@@ -77,7 +77,7 @@ const Transformar = () => {
                   autoPlay 
                 />
                 <div className="absolute bottom-2 right-2 bg-primary text-white font-bold px-3 py-1 rounded-full shadow-glow">
-                  +10
+                  +18
                 </div>
               </div>
               
