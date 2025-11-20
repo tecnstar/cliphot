@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import VideoBlock from "@/components/VideoBlock";
 import VideoModal from "@/components/VideoModal";
 import LoadingScreen from "@/components/LoadingScreen";
+import AgeConfirmation from "@/components/AgeConfirmation";
 import img1 from "@/assets/img1.jpeg";
 import img2 from "@/assets/img2.jpeg";
 import img3 from "@/assets/img3.jpeg";
@@ -15,20 +16,21 @@ const Index = () => {
   const [selectedVideo, setSelectedVideo] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
 
   const videos = [
     {
-      title: "Famosinha do TikTok 😈",
+      title: "Transformação Estilo 1",
       blockVideoUrl: img1,
       modalVideoUrl: vid1
     },
     {
-      title: "Gatinha do Instagram 😍", 
+      title: "Transformação Estilo 2", 
       blockVideoUrl: img2,
       modalVideoUrl: vid2
     },
     {
-      title: "Vizinha Santinha 😇",
+      title: "Transformação Estilo 3",
       blockVideoUrl: img3,
       modalVideoUrl: vid3
     }
@@ -53,6 +55,14 @@ const Index = () => {
     setSelectedVideo(null);
   };
 
+  const handleAgeConfirm = () => {
+    setAgeConfirmed(true);
+  };
+
+  if (!ageConfirmed) {
+    return <AgeConfirmation onConfirm={handleAgeConfirm} />;
+  }
+
   return (
     <div className="min-h-screen gradient-bg">
       {isLoading && <LoadingScreen messages={["Gerando vídeo, aplicando efeitos..."]} duration={3000} onComplete={handleLoadingComplete} />}
@@ -62,11 +72,10 @@ const Index = () => {
       <div className="container mx-auto px-4 py-12 max-w-6xl">
         <header className="text-center mb-16 space-y-4 animate-fade-in">
           <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent drop-shadow-lg">
-            <span className="text-4xl md:text-5xl mr-2"></span>
-            Clip<span className="text-red-500">HOT 😈</span>
+            <span className="text-4xl md:text-5xl mr-2">🔥</span>
+            Clip<span className="text-red-500">HOT</span>
           </h1>
-          <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto drop-shadow-md">Transforme a foto de qualquer gostosa em vídeos +18 com um toque! 
-          Escolha alguma das gostosas abaixo e veja o antes → depois 🔥</p>
+          <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto drop-shadow-md">Transforme rostos em vídeos incríveis com um toque! </p>
         </header>
 
         <div className="grid md:grid-cols-3 gap-6 mb-16">
@@ -83,7 +92,7 @@ const Index = () => {
               Pronto para criar sua própria transformação?
             </h2>
             <p className="text-lg text-white/90 drop-shadow-md">
-              Escolha uma foto de qualquer pessoa e crie seu próprio video 👇
+              Use sua foto e escolha entre diversos efeitos especiais para criar vídeos únicos e surpreendentes!
             </p>
           </div>
           
