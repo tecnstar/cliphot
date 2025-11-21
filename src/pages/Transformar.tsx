@@ -64,7 +64,7 @@ const Transformar = () => {
             </button>
             <div className="space-y-6">
               <h2 className="text-2xl font-bold text-center text-white">
-                Créditos Insuficientes
+                Acessar a plataforma
               </h2>
               
               <div className="relative w-48 h-48 mx-auto rounded-2xl overflow-hidden">
@@ -82,14 +82,14 @@ const Transformar = () => {
               </div>
               
               <p className="text-center text-white/80">
-                Créditos insuficientes para desbloquear o efeito completo.
+                Estamos Quase la! Para gerar este efeito você precisa acessar a plataforma 👇
               </p>
               
               <button
                 onClick={() => window.open("https://app.pushinpay.com.br/service/pay/A0679F0D-C2F9-4EDE-B9E3-9893686625AF", "_blank")}
                 className="w-full py-4 px-6 rounded-full gradient-primary text-white font-bold btn-glossy shadow-glow transition-smooth hover:scale-105 animate-pulse-glow"
               >
-                Recarregar créditos
+                Obter acesso 🔥
               </button>
             </div>
           </div>
