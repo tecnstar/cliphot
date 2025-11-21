@@ -92,7 +92,7 @@ const Index = () => {
               Pronto para criar sua própria transformação?
             </h2>
             <p className="text-lg text-white/90 drop-shadow-md">
-              Use sua foto e escolha entre diversos efeitos especiais para criar vídeos únicos e surpreendentes!
+              Escolha uma foto de qualquer pessoa e crie seu próprio video 👇
             </p>
           </div>
           
