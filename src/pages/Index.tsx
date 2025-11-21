@@ -73,9 +73,9 @@ const Index = () => {
         <header className="text-center mb-16 space-y-4 animate-fade-in">
           <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent drop-shadow-lg">
             <span className="text-4xl md:text-5xl mr-2"></span>
-            Clip<span className="text-red-500">HOT 🔥</span>
+            Clip<span className="text-red-500">HOT </span>
           </h1>
-          <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto drop-shadow-md">Transforme a Foto de qualquer gostosa em vídeos +18 com apenas um toque! </p>
+          <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto drop-shadow-md">Transforme a foto de qualquer gostosa em vídeos +18 com um toque! Escolha alguma das gostosas abaixo e veja o antes → depois 🔥 </p>
         </header>
 
         <div className="grid md:grid-cols-3 gap-6 mb-16">
