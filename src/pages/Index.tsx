@@ -20,7 +20,7 @@ const Index = () => {
 
   const videos = [
     {
-      title: "Transformação Estilo 1",
+      title: "Famosinha do TikTok 😈",
       blockVideoUrl: img1,
       modalVideoUrl: vid1
     },
