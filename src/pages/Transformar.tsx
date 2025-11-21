@@ -83,7 +83,7 @@ const Transformar = () => {
               
               <p className="text-center text-white/80">
                 Estamos Quase lá!
-                Para gerar este efeito você precisa adquirir o link de acesso à plataforma 👇
+                Para desbloquear esse efeito você precisa adquirir o link de acesso à plataforma 👇
               </p>
               
               <button
