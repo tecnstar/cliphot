@@ -82,7 +82,8 @@ const Transformar = () => {
               </div>
               
               <p className="text-center text-white/80">
-                Estamos Quase lá! </br> Para gerar este efeito você precisa acessar a plataforma 👇
+                Estamos Quase lá!
+                Para gerar este efeito você precisa acessar a plataforma 👇
               </p>
               
               <button
