@@ -86,7 +86,7 @@ const Transformar = () => {
               </p>
               
               <button
-                onClick={() => navigate("/planos")}
+                onClick={() => window.open("https://app.pushinpay.com.br/service/pay/A0679F0D-C2F9-4EDE-B9E3-9893686625AF", "_blank")}
                 className="w-full py-4 px-6 rounded-full gradient-primary text-white font-bold btn-glossy shadow-glow transition-smooth hover:scale-105 animate-pulse-glow"
               >
                 Recarregar créditos
