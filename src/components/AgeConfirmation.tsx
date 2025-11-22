@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle } from "lucide-react";
 
 interface AgeConfirmationProps {
@@ -8,7 +8,17 @@ interface AgeConfirmationProps {
 const AgeConfirmation = ({ onConfirm }: AgeConfirmationProps) => {
   const [isConfirmed, setIsConfirmed] = useState(false);
 
+  useEffect(() => {
+    // Verifica se o usuário já confirmou a idade no localStorage
+    const confirmed = localStorage.getItem('ageConfirmed');
+    if (confirmed === 'true') {
+      setIsConfirmed(true);
+      onConfirm();
+    }
+  }, [onConfirm]);
+
   const handleConfirm = () => {
+    localStorage.setItem('ageConfirmed', 'true');
     setIsConfirmed(true);
     onConfirm();
   };
@@ -58,7 +68,10 @@ const AgeConfirmation = ({ onConfirm }: AgeConfirmationProps) => {
             </button>
             
             <button
-              onClick={() => window.location.href = "https://google.com"}
+              onClick={() => {
+                localStorage.removeItem('ageConfirmed'); // Remove a confirmação para reaparecer quando voltar
+                window.location.href = "https://google.com";
+              }}
               className="w-full py-4 px-6 rounded-full bg-white/10 text-white font-semibold transition-smooth hover:bg-white/20 border-2 border-white/30 backdrop-blur-sm"
             >
               Sair

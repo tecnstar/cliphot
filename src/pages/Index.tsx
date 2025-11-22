@@ -15,7 +15,6 @@ const Index = () => {
   const [selectedVideo, setSelectedVideo] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
-  const [ageConfirmed, setAgeConfirmed] = useState(false);
 
   const videos = [
     {
@@ -55,12 +54,9 @@ const Index = () => {
   };
 
   const handleAgeConfirm = () => {
-    setAgeConfirmed(true);
+    // A confirmação agora é gerenciada pelo localStorage no componente AgeConfirmation
+    // Não precisamos fazer nada aqui além de permitir que o componente desapareça
   };
-
-  if (!ageConfirmed) {
-    return <AgeConfirmation onConfirm={handleAgeConfirm} />;
-  }
 
   return (
     <div className="min-h-screen gradient-bg">
@@ -105,6 +101,9 @@ const Index = () => {
           </button>
         </div>
       </div>
+
+      {/* O componente AgeConfirmation agora é renderizado aqui e gerencia seu próprio estado via localStorage */}
+      <AgeConfirmation onConfirm={handleAgeConfirm} />
     </div>
   );
 };
