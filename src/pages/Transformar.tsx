@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Upload } from "lucide-react";
+import { Upload, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import OptionButton from "@/components/OptionButton";
 import LoadingScreen from "@/components/LoadingScreen";
@@ -10,6 +10,7 @@ const Transformar = () => {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   const options = ["Gozada na cara", "Boquete", "Porno Completo", "Tirar a roupa"];
   
@@ -22,7 +23,22 @@ const Transformar = () => {
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files[0]) {
-      setSelectedFile(event.target.files[0]);
+      const file = event.target.files[0];
+      setSelectedFile(file);
+      
+      // Cria uma URL de preview para a imagem
+      const url = URL.createObjectURL(file);
+      setPreviewUrl(url);
+    }
+  };
+
+  const handleRemoveFile = () => {
+    setSelectedFile(null);
+    setPreviewUrl(null);
+    // Limpa o input file
+    const fileInput = document.getElementById('file-upload') as HTMLInputElement;
+    if (fileInput) {
+      fileInput.value = '';
     }
   };
 
@@ -57,10 +73,7 @@ const Transformar = () => {
               onClick={() => setShowModal(false)}
               className="absolute top-4 right-4 text-white/70 hover:text-white transition-colors"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
+              <X className="w-6 h-6" />
             </button>
             <div className="space-y-6">
               <h2 className="text-2xl font-bold text-center text-white">
@@ -134,6 +147,26 @@ const Transformar = () => {
                 />
               </label>
             </div>
+
+            {/* Miniatura da foto escolhida */}
+            {previewUrl && (
+              <div className="space-y-3">
+                <h3 className="text-lg font-semibold text-white">Foto escolhida:</h3>
+                <div className="relative rounded-2xl overflow-hidden shadow-glossy">
+                  <img 
+                    src={previewUrl} 
+                    alt="Preview da foto escolhida"
+                    className="w-full h-48 object-cover"
+                  />
+                  <button
+                    onClick={handleRemoveFile}
+                    className="absolute top-2 right-2 bg-red-500/80 hover:bg-red-600 text-white p-2 rounded-full transition-smooth"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            )}
 
             <div className="space-y-4">
               <h3 className="text-xl font-bold text-center text-white drop-shadow-md">
