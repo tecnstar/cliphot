@@ -80,7 +80,12 @@ const Index = () => {
         <div className="grid md:grid-cols-3 gap-6 mb-16">
           {videos.map((video, index) => (
             <div key={index} className="animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
-              <VideoBlock title={video.title} videoUrl={video.blockVideoUrl} onClick={() => handleVideoClick(index)} />
+              <VideoBlock 
+                title={video.title} 
+                videoUrl={video.blockVideoUrl} 
+                modalVideoUrl={video.modalVideoUrl}
+                onClick={() => handleVideoClick(index)} 
+              />
             </div>
           ))}
         </div>

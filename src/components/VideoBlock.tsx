@@ -4,14 +4,15 @@ interface VideoBlockProps {
   title: string;
   videoUrl: string;
   onClick: () => void;
+  modalVideoUrl: string; // Adicionando a URL do vídeo para o modal
 }
 
-const VideoBlock = ({ title, videoUrl, onClick }: VideoBlockProps) => {
+const VideoBlock = ({ title, videoUrl, modalVideoUrl, onClick }: VideoBlockProps) => {
   const navigate = useNavigate();
   
   const handleVideoClick = () => {
     // Redireciona para a página de vídeo passando o título e URL do vídeo como estado
-    navigate("/video", { state: { title, videoUrl: vid1 } }); // Usando vid1 como exemplo, você pode ajustar conforme necessário
+    navigate("/video", { state: { title, videoUrl: modalVideoUrl } });
   };
   
   return (
