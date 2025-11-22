@@ -1,4 +1,5 @@
 import { X } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 interface VideoModalProps {
   isOpen: boolean;
@@ -15,6 +16,35 @@ const VideoModal = ({
   videoUrl,
   onTestAnother
 }: VideoModalProps) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (isOpen && videoRef.current) {
+      const video = videoRef.current;
+      
+      // Garante que o vídeo seja recarregado e comece a tocar
+      video.load();
+      
+      // Tenta reproduzir com um pequeno atraso para garantir que o modal esteja completamente aberto
+      const playPromise = video.play();
+      
+      if (playPromise !== undefined) {
+        playPromise.catch(error => {
+          console.log('Autoplay bloqueado, tentando novamente após interação:', error);
+          // Se autoplay for bloqueado, aguarda interação do usuário
+          const handleInteraction = () => {
+            video.play().catch(() => {});
+            document.removeEventListener('click', handleInteraction);
+            document.removeEventListener('touchstart', handleInteraction);
+          };
+          
+          document.addEventListener('click', handleInteraction);
+          document.addEventListener('touchstart', handleInteraction);
+        });
+      }
+    }
+  }, [isOpen, videoUrl]);
+
   if (!isOpen) return null;
 
   return (
@@ -47,12 +77,14 @@ const VideoModal = ({
           <div className="flex-shrink-0 flex items-center justify-center">
             <div className="aspect-[9/16] w-full max-w-[280px] max-h-[380px] rounded-2xl overflow-hidden shadow-glow">
               <video 
+                ref={videoRef}
                 src={videoUrl} 
                 className="w-full h-full object-cover" 
-                loop 
-                muted 
-                playsInline 
-                autoPlay 
+                loop
+                muted
+                playsInline
+                preload="auto"
+                autoPlay
               />
             </div>
           </div>
