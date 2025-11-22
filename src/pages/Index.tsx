@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import VideoBlock from "@/components/VideoBlock";
-import VideoModal from "@/components/VideoModal";
 import LoadingScreen from "@/components/LoadingScreen";
 import AgeConfirmation from "@/components/AgeConfirmation";
 import img1 from "@/assets/img1.jpeg";

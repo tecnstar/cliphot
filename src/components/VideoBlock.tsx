@@ -10,8 +10,8 @@ const VideoBlock = ({ title, videoUrl, onClick }: VideoBlockProps) => {
   const navigate = useNavigate();
   
   const handleVideoClick = () => {
-    // Redireciona para a página de vídeo passando o título e URL como estado
-    navigate("/video", { state: { title, videoUrl } });
+    // Redireciona para a página de vídeo passando o título e URL do vídeo como estado
+    navigate("/video", { state: { title, videoUrl: vid1 } }); // Usando vid1 como exemplo, você pode ajustar conforme necessário
   };
   
   return (
