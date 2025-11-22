@@ -152,11 +152,11 @@ const Transformar = () => {
             {previewUrl && (
               <div className="space-y-3">
                 <h3 className="text-lg font-semibold text-white">Foto escolhida:</h3>
-                <div className="relative rounded-2xl overflow-hidden shadow-glossy">
+                <div className="relative rounded-2xl overflow-hidden shadow-glossy bg-muted">
                   <img 
                     src={previewUrl} 
                     alt="Preview da foto escolhida"
-                    className="w-full h-48 object-cover"
+                    className="w-full h-64 object-contain"
                   />
                   <button
                     onClick={handleRemoveFile}
